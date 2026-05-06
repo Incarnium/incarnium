@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>INCARNIUM — Incarne et attire ta nouvelle réalité.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+section{scroll-snap-align:start;scroll-snap-stop:normal}
+:root{
+  --bg:        #10141E;
+  --bg-alt:    #0D1220;
+  --silver:    #E6EAEF;
+  --body:      #8A9BB0;
+  --cyan:      #00D4F0;
+  --hairline:  rgba(230,234,239,0.08);
+  --hairline-strong: rgba(230,234,239,0.14);
+  --cyan-soft: rgba(0,212,240,0.04);
+  --cyan-mid:  rgba(0,212,240,0.10);
+  --maxw: 1100px;
+  --pad-section: clamp(80px, 12vw, 160px);
+  --eyebrow-size: 11px;
+  --body-size: 16px;
+  --h1-size: clamp(44px, 8.5vw, 100px);
+  --h2-size: clamp(26px, 3.4vw, 36px);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--body);font-family:'Montserrat',system-ui,sans-serif;font-size:var(--body-size);line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;background:none;border:none;color:inherit;cursor:pointer}
+::selection{background:var(--cyan);color:var(--bg)}
+
+/* ── Film grain ── */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.045;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* ── Navigation ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:80;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(16,20,30,0.55);border-bottom:1px solid transparent;transition:border-color .4s ease, background .4s ease}
+.nav.scrolled{border-bottom-color:var(--hairline);background:rgba(16,20,30,0.78)}
+.nav-inner{max-width:var(--maxw);margin:0 auto;padding:22px clamp(20px,4vw,40px);display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:300;letter-spacing:.42em;font-size:13px;color:var(--silver);text-transform:uppercase;display:flex;align-items:center;gap:14px}
+.brand .diamond{width:6px;height:6px;background:var(--cyan);transform:rotate(45deg);box-shadow:0 0 12px var(--cyan)}
+
+/* ── Layout helpers ── */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+section{padding:var(--pad-section) 0;position:relative}
+.alt{background:var(--bg-alt);position:relative}
+.alt::before{content:"";position:absolute;left:0;right:0;top:-80px;height:80px;background:linear-gradient(180deg, var(--bg) 0%, var(--bg-alt) 100%);pointer-events:none;z-index:0}
+.alt::after{content:"";position:absolute;left:0;right:0;bottom:-80px;height:80px;background:linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 100%);pointer-events:none;z-index:0}
+.alt > *{position:relative;z-index:1}
+.eyebrow{font-weight:300;font-size:var(--eyebrow-size);letter-spacing:.4em;text-transform:uppercase;color:var(--cyan);display:inline-flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:36px;height:1px;background:var(--cyan);opacity:.7}
+.s-head.center .eyebrow::after{content:"";width:36px;height:1px;background:var(--cyan);opacity:.7}
+.h2{font-weight:200;font-size:var(--h2-size);letter-spacing:.3em;text-transform:uppercase;color:var(--silver);line-height:1.25;text-wrap:balance}
+.h2.title-case{text-transform:none;letter-spacing:.01em;font-size:clamp(30px,4.2vw,52px);line-height:1.15}
+.body p{max-width:62ch}
+.body p + p{margin-top:1.4em}
+
+/* ── Reveal animations ── */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1);will-change:opacity,transform}
+.reveal.in{opacity:1 !important;transform:none !important}
+.stagger > *{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);will-change:opacity,transform}
+.stagger.in > *{opacity:1 !important;transform:none !important}
+.stagger.in > *:nth-child(1){transition-delay:0s}
+.stagger.in > *:nth-child(2){transition-delay:.1s}
+.stagger.in > *:nth-child(3){transition-delay:.2s}
+.stagger.in > *:nth-child(4){transition-delay:.3s}
+.stagger.in > *:nth-child(5){transition-delay:.4s}
+.stagger.in > *:nth-child(6){transition-delay:.5s}
+
+/* ── Section header ── */
+.s-head{display:flex;flex-direction:column;gap:20px;margin-bottom:64px}
+.s-head.center{align-items:center;text-align:center}
+
+/* ── Divider ── */
+.divider{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 auto;padding:24px 0}
+.divider .l{width:60px;height:1px;background:var(--hairline-strong)}
+.divider .d{width:6px;height:6px;background:var(--cyan);transform:rotate(45deg);box-shadow:0 0 10px var(--cyan)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:160px;padding-bottom:120px}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:90%;background:radial-gradient(60% 60% at 50% 40%, rgba(0,212,240,0.12), rgba(0,212,240,0.04) 40%, transparent 70%);filter:blur(20px);pointer-events:none}
+.hero::after{content:"";position:absolute;left:50%;bottom:-30%;width:120vw;height:60vh;transform:translateX(-50%);background:radial-gradient(50% 60% at 50% 50%, rgba(0,212,240,0.08), transparent 70%);pointer-events:none}
+.hero-grid-lines{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero-grid-lines .vline{position:absolute;top:0;bottom:0;width:1px;background:linear-gradient(180deg, transparent, var(--hairline) 20%, var(--hairline) 80%, transparent)}
+.hero-grid-lines .vline.l{left:8%}.hero-grid-lines .vline.r{right:8%}
+.hero-inner{position:relative;z-index:3;width:100%}
+.hero-mark{display:flex;align-items:center;gap:18px;justify-content:center;margin-bottom:60px}
+.hero-mark .line{width:80px;height:1px;background:var(--hairline-strong)}
+.hero-mark .label{font-weight:300;letter-spacing:.5em;text-transform:uppercase;font-size:11px;color:var(--silver);opacity:.7}
+.hero h1{font-weight:200;font-size:var(--h1-size);line-height:1.05;color:var(--silver);text-align:center;letter-spacing:-.005em;text-wrap:balance;max-width:14ch;margin:0 auto;text-shadow:0 2px 30px rgba(16,20,30,0.6)}
+.hero h1 .accent{color:var(--cyan);font-weight:200;position:relative;white-space:nowrap}
+.hero h1 .accent::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:linear-gradient(90deg, transparent, var(--cyan), transparent);opacity:.6}
+.hero-sub{margin-top:40px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.hero-sub .small{font-weight:300;letter-spacing:.42em;text-transform:uppercase;font-size:10.5px;color:var(--cyan);opacity:.85}
+.hero-essence{margin:48px auto 0;width:200px;height:200px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 30px rgba(0,212,240,0.18))}
+.hero-essence svg{width:100%;height:100%;overflow:visible}
+.hero-essence-title{font-weight:200;font-size:clamp(18px,2.2vw,26px);line-height:1.4;color:var(--silver);text-align:center;letter-spacing:.005em;text-wrap:balance;max-width:28ch;margin:32px auto 0}
+@media(max-width:680px){.hero-essence{width:160px;height:160px;margin-top:36px}}
+
+/* Orb animation classes */
+.ess-ring-outer{transform-origin:100px 100px;animation:essSpinSlow 28s linear infinite}
+.ess-ring-mid{transform-origin:100px 100px;animation:essSpinSlow 18s linear infinite reverse}
+@keyframes essSpinSlow{to{transform:rotate(360deg)}}
+.ess-core-pulse{transform-origin:100px 100px;animation:essPulse 4.2s ease-in-out infinite}
+@keyframes essPulse{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
+.ess-swirl-1{transform-origin:100px 100px;animation:essSwirl 9s linear infinite}
+.ess-swirl-2{transform-origin:100px 100px;animation:essSwirl 6s linear infinite reverse}
+@keyframes essSwirl{to{transform:rotate(360deg)}}
+.ess-streak{animation:essStreak 3.6s ease-in-out infinite}
+@keyframes essStreak{0%,100%{opacity:.05}50%{opacity:.3}}
+.ess-dot-top{animation:essBlink 2.8s ease-in-out infinite}
+.ess-dot-bot{animation:essBlink 2.8s ease-in-out infinite .6s}
+@keyframes essBlink{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* Scroll tick */
+.hero-scroll{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:14px;opacity:.5}
+.hero-scroll .tick{width:1px;height:46px;background:linear-gradient(180deg,var(--cyan),transparent);position:relative;overflow:hidden}
+.hero-scroll .tick::after{content:"";position:absolute;top:-46px;left:0;width:100%;height:100%;background:var(--silver);animation:drip 2.4s cubic-bezier(.7,0,.3,1) infinite}
+@keyframes drip{0%{top:-46px}60%{top:46px}100%{top:46px}}
+
+/* ── DESIRE ── */
+.desire{padding-top:60px;padding-bottom:80px}
+.desire .body{max-width:760px;margin:0 auto;text-align:left;font-size:17px;line-height:1.85}
+.desire .body p{color:var(--body);max-width:none}
+.desire .body p strong{color:var(--silver);font-weight:300}
+
+/* Essence drip tick */
+.essence-tick{display:flex;justify-content:center;padding:0 0 32px;background:transparent;opacity:.6}
+.essence-tick .tick{width:1px;height:46px;background:linear-gradient(180deg,var(--cyan),transparent);position:relative;overflow:hidden}
+.essence-tick .tick::after{content:"";position:absolute;top:-46px;left:0;width:100%;height:100%;background:var(--silver);animation:drip 2.4s cubic-bezier(.7,0,.3,1) infinite}
+
+/* Surface / Source cards */
+.surface-source{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:stretch;margin:40px 0}
+@media(max-width:680px){.surface-source{grid-template-columns:1fr;gap:16px}}
+.ss-col{border:1px solid var(--hairline);padding:28px 24px;background:rgba(255,255,255,0.012);display:flex;flex-direction:column;gap:14px;border-radius:2px;transition:border-color .5s ease}
+.ss-col.source{border-color:var(--cyan-mid);background:linear-gradient(180deg, rgba(0,212,240,0.04), rgba(0,212,240,0.01))}
+.ss-col.source:hover{border-color:var(--cyan)}
+.ss-tag{font-weight:300;letter-spacing:.4em;text-transform:uppercase;font-size:10px;color:var(--body);opacity:.7}
+.ss-col.source .ss-tag{color:var(--cyan);opacity:1}
+.ss-title{font-weight:300;font-size:15px;color:var(--silver);letter-spacing:.02em;text-wrap:balance}
+.ss-col ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.ss-col ul li{font-weight:300;font-size:14px;color:var(--body);padding-left:14px;position:relative;line-height:1.6}
+.ss-col ul li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:1px;background:var(--body);opacity:.5}
+.ss-col.source ul li{color:var(--silver)}
+.ss-col.source ul li::before{background:var(--cyan);opacity:.8;box-shadow:0 0 6px var(--cyan)}
+.ss-bridge{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;min-width:24px}
+@media(max-width:680px){.ss-bridge{flex-direction:row;min-height:24px}}
+.ss-line{flex:1;width:1px;background:linear-gradient(180deg, transparent, var(--hairline-strong), transparent)}
+@media(max-width:680px){.ss-line{height:1px;width:auto;background:linear-gradient(90deg, transparent, var(--hairline-strong), transparent)}}
+.ss-dot{width:6px;height:6px;background:var(--cyan);transform:rotate(45deg);box-shadow:0 0 10px var(--cyan)}
+
+/* Pont / blockquote */
+.pont{margin-top:80px;padding:60px 0;text-align:center;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);position:relative}
+.pont::before,.pont::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:8px;height:8px;background:var(--cyan);border-radius:50%;box-shadow:0 0 16px var(--cyan)}
+.pont::before{top:-4px}.pont::after{bottom:-4px}
+.pont blockquote{font-weight:200;font-style:italic;font-size:clamp(22px,3vw,32px);line-height:1.5;color:var(--silver);max-width:24ch;margin:0 auto;letter-spacing:.005em;text-wrap:balance}
+.pont-with-image{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px}
+.pont-with-image .pont-img{width:96px;height:96px;opacity:.95;animation:chevronFloat 3.6s ease-in-out infinite;flex-shrink:0;filter:drop-shadow(0 0 14px rgba(0,212,240,0.35));overflow:visible}
+@keyframes chevronFloat{0%,100%{transform:translateY(0);opacity:.85}50%{transform:translateY(-8px);opacity:1}}
+@media(max-width:680px){.pont-with-image .pont-img{width:72px;height:72px}}
+
+/* ── VALUE ── */
+.value{text-align:center;padding:clamp(40px,6vw,80px) 0;background:#E6EAEF;color:#10141E;position:relative;z-index:2}
+.value .s-head{margin-bottom:24px;gap:12px}
+.value .eyebrow{color:#10141E}
+.value .eyebrow::before,.value .eyebrow::after{background:#10141E !important;opacity:.6}
+.value .h2{color:#10141E}
+.value .body{max-width:780px;margin:16px auto 0}
+.value .body p{margin:0 auto;color:#10141E;font-weight:300;font-size:18px;line-height:1.75;max-width:none}
+.value .body p span.k{color:#0a7a8c;font-weight:400}
+.value .divider{margin-top:32px}
+.value .divider .l{background:rgba(16,20,30,0.2)}
+.value .divider .d{background:#10141E}
+
+/* ── MECHANISM ── */
+.mech-axe{padding:48px 0;border-top:1px solid var(--hairline)}
+.mech-axe:first-of-type{border-top:none;padding-top:0}
+.axe-label{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+.axe-num{font-weight:100;font-size:80px;color:var(--cyan);opacity:.18;line-height:1;letter-spacing:-.04em}
+.axe-tag{font-weight:300;font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--cyan)}
+.axe-title{font-weight:200;font-size:clamp(22px,2.6vw,30px);color:var(--silver);line-height:1.3;margin-bottom:22px;letter-spacing:.005em;text-wrap:balance}
+.axe-body p{max-width:64ch}
+.compare{display:grid;grid-template-columns:1fr;gap:18px;margin-top:32px}
+@media(min-width:780px){.compare{grid-template-columns:1fr 1fr;gap:1px;background:var(--hairline);border:1px solid var(--hairline);border-radius:2px;overflow:hidden}}
+.compare-col{background:var(--bg-alt);padding:36px 32px;position:relative}
+.compare-col.gen{background:linear-gradient(180deg, rgba(13,18,32,.85), rgba(13,18,32,1))}
+.compare-col.cust{background:linear-gradient(180deg, rgba(0,212,240,0.025), rgba(13,18,32,1))}
+.compare-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--hairline)}
+.compare-h .lbl{font-weight:300;font-size:10.5px;letter-spacing:.4em;text-transform:uppercase}
+.compare-col.gen .compare-h .lbl{color:var(--body)}
+.compare-col.cust .compare-h .lbl{color:var(--cyan)}
+.compare ul{list-style:none;display:flex;flex-direction:column;gap:14px}
+.compare li{font-size:14.5px;line-height:1.65;color:var(--body);padding-left:22px;position:relative}
+.compare li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:1px;background:var(--body);opacity:.5}
+.compare-col.cust li{color:var(--silver)}
+.compare-col.cust li::before{background:var(--cyan);opacity:1}
+.pull-quote{margin-top:40px;padding:48px 32px;text-align:center;border:1px solid var(--hairline);background:var(--bg-alt);position:relative;border-radius:2px;box-shadow:0 0 60px rgba(0,212,240,0.04)}
+.pull-quote::before,.pull-quote::after{content:"";position:absolute;width:24px;height:1px;background:var(--cyan);top:50%}
+.pull-quote::before{left:-12px}.pull-quote::after{right:-12px}
+.pull-quote q{font-style:italic;font-weight:300;font-size:clamp(18px,2.2vw,24px);color:var(--silver);quotes:none;letter-spacing:.005em}
+.pull-quote q::before,.pull-quote q::after{content:""}
+.pull-quote q .sep{display:inline-block;width:8px;height:8px;background:var(--cyan);transform:rotate(45deg);margin:0 14px;vertical-align:middle;opacity:.7}
+
+/* ── PROCESS ── */
+.steps{display:grid;gap:24px;grid-template-columns:1fr;margin-top:24px}
+@media(min-width:880px){.steps{grid-template-columns:repeat(2, 1fr)}}
+.step{background:var(--bg-alt);border:1px solid var(--hairline);padding:48px 36px 44px;position:relative;border-radius:2px;overflow:hidden;transition:border-color .5s ease, transform .5s ease, box-shadow .5s ease}
+.step:hover{border-color:var(--cyan-mid);transform:translateY(-2px);box-shadow:0 0 60px rgba(0,212,240,0.06)}
+.step .ghost-num{position:absolute;right:24px;top:8px;font-weight:100;font-size:140px;color:var(--cyan);opacity:.07;line-height:1;pointer-events:none;letter-spacing:-.04em}
+.step .lbl{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.step .lbl .dot{width:6px;height:6px;background:var(--cyan);transform:rotate(45deg);box-shadow:0 0 8px var(--cyan)}
+.step .lbl span{font-weight:300;font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--cyan)}
+.step .icon{display:block;width:72px;height:72px;margin:0 auto 24px;color:var(--silver);object-fit:contain;filter:brightness(1.05)}
+.step h3{font-weight:200;font-size:22px;color:var(--silver);margin-bottom:6px;letter-spacing:.04em}
+.step .tag{font-weight:300;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--body);margin-bottom:20px;opacity:.7}
+.step p{font-size:15px;line-height:1.75;color:var(--body)}
+.step p + p{margin-top:1em}
+.process-note{margin:48px auto 0;max-width:780px;text-align:center;font-size:13px;color:var(--body);opacity:.85;font-style:italic;line-height:1.7;padding-top:24px;border-top:1px dashed var(--hairline)}
+
+/* ── EXPERIENCE ── */
+.pendant-stage{margin-top:24px;padding:80px 24px;background:var(--bg-alt);border:1px solid var(--hairline);border-radius:2px;position:relative;overflow:hidden;text-align:center;min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px}
+.pendant-stage::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 50% 50%, rgba(0,212,240,0.10), transparent 70%);pointer-events:none}
+.pendant-label{font-weight:300;font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--cyan);position:relative;z-index:2}
+.waveform{display:flex;align-items:center;justify-content:center;gap:5px;height:140px;position:relative;z-index:2}
+.waveform .bar{width:3px;background:var(--silver);border-radius:1px;height:8px;transform-origin:center;animation:waveAnim 1.6s ease-in-out infinite}
+.waveform .bar.center{background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+@keyframes waveAnim{0%,100%{height:8px;opacity:.4}50%{height:var(--h);opacity:1}}
+.pendant-caption{font-weight:300;font-style:italic;font-size:15px;color:var(--silver);opacity:.7;letter-spacing:.04em;position:relative;z-index:2}
+.timeline{margin-top:80px;display:grid;grid-template-columns:1fr;gap:0;position:relative}
+@media(min-width:880px){.timeline{grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--hairline)}}
+.t-block{padding:56px 36px;background:var(--bg);position:relative}
+.t-block .t-marker{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.t-block .t-marker .pip{width:8px;height:8px;background:var(--cyan);border-radius:50%;box-shadow:0 0 10px var(--cyan)}
+.t-block .t-marker .when{font-weight:300;font-size:10.5px;letter-spacing:.4em;text-transform:uppercase;color:var(--cyan)}
+.t-block h3{font-weight:300;font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--silver);margin-bottom:24px;opacity:.8}
+.t-block p{font-size:15px;line-height:1.75;color:var(--body)}
+.t-block p + p{margin-top:1em}
+.t-block .last{color:var(--silver);font-style:italic;font-weight:300}
+
+/* ── OFFER ── */
+.offer-grid{display:grid;grid-template-columns:1fr;gap:24px;margin-top:24px}
+@media(min-width:880px){.offer-grid{grid-template-columns:1.1fr .9fr}}
+.offer-card{background:var(--bg-alt);border:1px solid var(--hairline);padding:56px 44px;border-radius:2px;position:relative;overflow:hidden}
+.offer-card.primary{box-shadow:0 0 80px rgba(0,212,240,0.06);border-color:var(--cyan-mid)}
+.offer-card.primary::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg, transparent, var(--cyan), transparent)}
+.offer-card .ord{font-weight:100;font-size:80px;color:var(--cyan);opacity:.12;line-height:1;letter-spacing:-.04em;margin-bottom:18px}
+.offer-card .kicker{font-weight:300;font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--cyan);margin-bottom:18px;display:inline-block}
+.offer-card h3{font-weight:200;font-size:clamp(22px,2.4vw,28px);color:var(--silver);margin-bottom:22px;letter-spacing:.02em}
+.offer-card p{font-size:15px;line-height:1.8;color:var(--body)}
+.offer-card p + p{margin-top:1em}
+
+/* ── ORIGINS ── */
+.story{display:grid;grid-template-columns:1fr;gap:48px;align-items:start}
+@media(min-width:880px){.story{grid-template-columns:.9fr 1.1fr;gap:80px}}
+.story-aside{position:sticky;top:120px}
+.story-aside .placeholder{aspect-ratio:4/5;background:var(--bg-alt);border:1px solid var(--hairline);position:relative;overflow:hidden}
+.story-aside .placeholder::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg, transparent, transparent 11px, rgba(230,234,239,0.04) 11px, rgba(230,234,239,0.04) 12px)}
+.story-aside .placeholder::after{content:"JIMMY & JORDAN — PORTRAIT";position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font-family:'Montserrat',monospace;font-size:9.5px;letter-spacing:.32em;color:var(--body);opacity:.7;text-align:center;width:100%}
+.story-aside .meta{margin-top:18px;display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--body);opacity:.7}
+.story-aside .meta .c{color:var(--cyan)}
+.story-body p{font-size:16px;line-height:1.85;color:var(--body)}
+.story-body p + p{margin-top:1.4em}
+.story-body p strong{color:var(--silver);font-weight:300}
+.story-body .sig{margin-top:48px;padding-top:32px;border-top:1px solid var(--hairline);display:flex;align-items:center;gap:18px;font-weight:300;font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--silver)}
+.story-body .sig .d{width:6px;height:6px;background:var(--cyan);transform:rotate(45deg);box-shadow:0 0 12px var(--cyan)}
+
+/* ── FOOTER ── */
+footer{padding:80px 0 48px;border-top:1px solid var(--hairline);text-align:center;background:var(--bg)}
+footer .mark{font-weight:300;letter-spacing:.5em;text-transform:uppercase;font-size:14px;color:var(--silver);margin-bottom:18px}
+footer .tag{font-weight:300;letter-spacing:.32em;text-transform:uppercase;font-size:10px;color:var(--cyan);opacity:.85;margin-bottom:42px}
+footer .copy{font-weight:300;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--body);opacity:.6}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Nav -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="diamond"></span><span>INCARNIUM</span></div>
+  </div>
+</nav>
+
+<!-- ════════════════ HERO ════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-grid-lines" aria-hidden="true">
+    <div class="vline l"></div>
+    <div class="vline r"></div>
+  </div>
+
+  <div class="wrap hero-inner">
+    <div class="hero-mark reveal">
+      <span class="line"></span>
+      <span class="label">DES AUDIOS SUR MESURE</span>
+      <span class="line"></span>
+    </div>
+
+    <h1 class="reveal">
+      Incarne et attire ta <span class="accent">nouvelle réalité</span>.
+    </h1>
+
+    <div class="hero-sub reveal">
+      <span class="small">LE HACK ULTIME DE L'ENTREPRENEUR</span>
+    </div>
+
+    <!-- Essence orb animation -->
+    <div class="hero-essence reveal" aria-hidden="true">
+      <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="heroEssCore" cx="50%" cy="50%" r="50%">
+            <stop offset="0%"   stop-color="#00D4F0" stop-opacity="0.55"/>
+            <stop offset="40%"  stop-color="#00D4F0" stop-opacity="0.18"/>
+            <stop offset="75%"  stop-color="#00D4F0" stop-opacity="0.04"/>
+            <stop offset="100%" stop-color="#00D4F0" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="heroEssInner" cx="50%" cy="55%" r="38%">
+            <stop offset="0%"   stop-color="#E6EAEF" stop-opacity="0.9"/>
+            <stop offset="40%"  stop-color="#00D4F0" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#00D4F0" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="heroEssClip"><circle cx="100" cy="100" r="58"/></clipPath>
+        </defs>
+        <circle cx="100" cy="100" r="92" fill="url(#heroEssCore)"/>
+        <g class="ess-ring-outer">
+          <circle cx="100" cy="100" r="78" fill="none" stroke="#C8D0DA" stroke-opacity="0.18" stroke-width="0.6" stroke-dasharray="2 6"/>
+        </g>
+        <g class="ess-ring-mid">
+          <circle cx="100" cy="100" r="68" fill="none" stroke="#00D4F0" stroke-opacity="0.35" stroke-width="0.6" stroke-dasharray="1 10"/>
+        </g>
+        <circle cx="100" cy="100" r="58" fill="none" stroke="#00D4F0" stroke-opacity="0.55" stroke-width="0.8"/>
+        <circle cx="100" cy="100" r="58" fill="url(#heroEssInner)" opacity="0.85" class="ess-core-pulse"/>
+        <g clip-path="url(#heroEssClip)">
+          <g class="ess-swirl-1">
+            <circle cx="100" cy="55"  r="1.4" fill="#E6EAEF" opacity="0.95"/>
+            <circle cx="140" cy="80"  r="1.0" fill="#00D4F0" opacity="0.9"/>
+            <circle cx="135" cy="125" r="1.6" fill="#E6EAEF" opacity="0.8"/>
+            <circle cx="95"  cy="145" r="1.1" fill="#00D4F0" opacity="0.85"/>
+            <circle cx="62"  cy="120" r="1.3" fill="#E6EAEF" opacity="0.75"/>
+            <circle cx="65"  cy="78"  r="0.9" fill="#00D4F0" opacity="0.95"/>
+          </g>
+          <g class="ess-swirl-2">
+            <circle cx="100" cy="70"  r="0.8" fill="#E6EAEF" opacity="0.7"/>
+            <circle cx="125" cy="100" r="1.0" fill="#00D4F0" opacity="0.85"/>
+            <circle cx="100" cy="130" r="0.9" fill="#E6EAEF" opacity="0.7"/>
+            <circle cx="75"  cy="100" r="1.1" fill="#00D4F0" opacity="0.85"/>
+          </g>
+          <line x1="100" y1="48" x2="100" y2="152" stroke="#E6EAEF" stroke-opacity="0.18" stroke-width="0.5" class="ess-streak"/>
+        </g>
+        <circle cx="100" cy="42"  r="1.6" fill="#E6EAEF" class="ess-dot-top"/>
+        <circle cx="100" cy="158" r="1.2" fill="#00D4F0" class="ess-dot-bot"/>
+      </svg>
+    </div>
+
+    <h2 class="hero-essence-title reveal">
+      Ton identité, ton énergie ont une influence directe sur tes résultats.
+    </h2>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="tick"></div>
+  </div>
+</section>
+
+<!-- ════════════════ DESIRE ════════════════ -->
+<section class="desire alt" id="desire">
+  <div class="wrap body reveal">
+
+    <div class="essence-tick" aria-hidden="true">
+      <div class="tick"></div>
+    </div>
+
+    <!-- Surface / Source cards -->
+    <div class="surface-source reveal">
+      <div class="ss-col surface">
+        <span class="ss-tag">— EN SURFACE</span>
+        <span class="ss-title">Là où tout le monde agit</span>
+        <ul>
+          <li>Stratégie</li>
+          <li>Tactiques</li>
+          <li>Outils &amp; process</li>
+          <li>Plus d'efforts</li>
+        </ul>
+      </div>
+      <div class="ss-bridge">
+        <span class="ss-line"></span>
+        <span class="ss-dot"></span>
+        <span class="ss-line"></span>
+      </div>
+      <div class="ss-col source">
+        <span class="ss-tag">— À LA SOURCE</span>
+        <span class="ss-title">Là où ça change vraiment</span>
+        <ul>
+          <li>Identité</li>
+          <li>Croyances inconscientes</li>
+          <li>Schémas profonds</li>
+          <li>Énergie d'action</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Pont / pull-quote -->
+    <div class="pont reveal pont-with-image">
+      <svg class="pont-img" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <defs>
+          <filter id="cyanGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="1.6" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <path d="M25 38 L50 18 L75 38" stroke="#00D4F0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#cyanGlow)"/>
+        <circle cx="50" cy="18" r="2.2" fill="#ffffff" filter="url(#cyanGlow)"/>
+        <path d="M28 58 L50 41 L72 58" stroke="#C8D0DA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+        <path d="M30 78 L50 63 L70 78" stroke="#5C6878" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+      </svg>
+      <blockquote>Augmente tes résultats en agissant à la source.</blockquote>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════ VALUE ════════════════ -->
+<section class="value" id="value">
+  <div class="wrap">
+    <div class="s-head center reveal">
+      <span class="eyebrow">COMMENT ?</span>
+      <h2 class="h2 title-case" style="font-weight:200">À l'aide d'un outil construit pour toi.</h2>
+    </div>
+    <div class="body reveal">
+      <p>On fabrique des <span class="k">audios sur mesure,</span> construits à partir de tes victoires, ta vision, tes objectifs, pour que tu aies chaque jour un outil qui t'aide à incarner ta nouvelle identité et à attirer la réalité que tu désires.</p>
+    </div>
+    <div class="divider reveal"><span class="l"></span><span class="d"></span><span class="l"></span></div>
+  </div>
+</section>
+
+<!-- ════════════════ MECHANISM ════════════════ -->
+<section class="mech alt" id="mech">
+  <div class="wrap">
+    <div class="s-head center reveal" style="margin-bottom:32px">
+      <span class="eyebrow">NOUVEAUTÉ</span>
+      <h2 class="h2 title-case" style="font-weight:200">Une proposition unique.</h2>
+    </div>
+
+    <!-- Axe 1 — Sur mesure -->
+    <div class="mech-axe reveal">
+      <div class="axe-label">
+        <span class="axe-num">01</span>
+        <span class="axe-tag">Sur&nbsp;mesure</span>
+      </div>
+      <h3 class="axe-title">Générique VS sur mesure.</h3>
+      <div class="compare stagger">
+        <div class="compare-col gen">
+          <div class="compare-h">
+            <span class="lbl">Générique</span>
+          </div>
+          <ul>
+            <li>Créé pour tous — donc pour personne</li>
+            <li>Tu te reconnais à 20% dedans</li>
+            <li>Superficiel — agit en surface</li>
+            <li>Tu l'écoutes une fois, tu passes à autre chose</li>
+            <li>Aucune profondeur émotionnelle</li>
+          </ul>
+        </div>
+        <div class="compare-col cust">
+          <div class="compare-h">
+            <span class="lbl">Incarnium — sur&nbsp;mesure</span>
+          </div>
+          <ul>
+            <li>Créé uniquement pour toi</li>
+            <li>Tu te reconnais à 100%, chaque mot vient de ta réalité</li>
+            <li>100% adapté à ta vision, tes désirs, ton contexte actuel</li>
+            <li>Agit en profondeur</li>
+            <li>Utilisable au quotidien et à l'infini, c'est ton outil</li>
+            <li>Une puissance émotionnelle que le générique ne peut pas reproduire</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Axe 2 — Incarner -->
+    <div class="mech-axe reveal">
+      <div class="axe-label">
+        <span class="axe-num">02</span>
+        <span class="axe-tag">Plus puissant que de simples affirmations</span>
+      </div>
+      <h3 class="axe-title">Tu ne répètes pas. Tu incarnes.</h3>
+      <div class="axe-body body">
+        <p>Les affirmations te font répéter. Incarnium te fait <strong style="color:var(--silver);font-weight:300">ressentir</strong>. Quand tu ressens une émotion intensément, ton corps libère les mêmes molécules que si l'événement était réel.</p>
+      </div>
+      <div class="pull-quote">
+        <q>Se projeter <span class="sep"></span> Ressentir <span class="sep"></span> Incarner.</q>
+      </div>
+    </div>
+
+    <!-- Axe 3 — Structure -->
+    <div class="mech-axe reveal">
+      <div class="axe-label">
+        <span class="axe-num">03</span>
+        <span class="axe-tag">Une structure optimale</span>
+      </div>
+      <h3 class="axe-title">Une logique précise pour une réceptivité maximale.</h3>
+      <div class="axe-body body">
+        <p>D'abord, on t'ancre dans tes victoires passées, ce que tu as déjà accompli, traversé. Tu gagnes en confiance, en énergie. Tu es dans un état de puissance.</p>
+        <p>C'est depuis cet état qu'on installe la nouvelle identité que tu veux incarner et les résultats que tu vises, comme si tout était déjà fait.</p>
+        <p>Une musique pour amplifier. Une voix magnétique pour transmettre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ PROCESS ════════════════ -->
+<section class="process" id="process">
+  <div class="wrap" style="text-align:center">
+    <div class="s-head center reveal">
+      <span class="eyebrow">Le&nbsp;processus</span>
+      <h2 class="h2 title-case">Comment ton audio est crée.</h2>
+    </div>
+
+    <div class="steps stagger">
+      <!-- Step 01 -->
+      <article class="step">
+        <span class="ghost-num">01</span>
+        <div class="lbl"><span class="dot"></span><span>Étape 01</span></div>
+        <img class="icon" src="project/assets/compass.png" alt="" />
+        <h3>Le questionnaire</h3>
+        <div class="tag">[ La fondation ]</div>
+        <p>Tout commence par un questionnaire introspectif conçu pour aller chercher ce qui compte vraiment : ta vision, tes objectifs, tes victoires passées, l'identité que tu veux incarner.</p>
+        <p>En le remplissant, tu clarifies et te poses les bonnes questions. C'est le premier shift. La fondation de tout ce qui suit.</p>
+      </article>
+
+      <!-- Step 02 -->
+      <article class="step">
+        <span class="ghost-num">02</span>
+        <div class="lbl"><span class="dot"></span><span>Étape 02</span></div>
+        <img class="icon" src="project/assets/prism.png" alt="" />
+        <h3>Le manifeste</h3>
+        <div class="tag">[ La fabrique ]</div>
+        <p>Tes réponses passent par une IA spécifique. Un algorithme développé pour affiner, structurer et extraire la matière de ce que tu as partagé.</p>
+        <p>Un professionnel finalise et valide le texte de ton audio.</p>
+      </article>
+
+      <!-- Step 03 -->
+      <article class="step">
+        <span class="ghost-num">03</span>
+        <div class="lbl"><span class="dot"></span><span>Étape 03</span></div>
+        <img class="icon" src="project/assets/rings.png" alt="" />
+        <h3>Le magnétisme vocal</h3>
+        <div class="tag">[ Le vecteur de transmission ]</div>
+        <p>Une professionnelle du magnétisme vocal enregistre le texte de ton audio.</p>
+        <p>L'intonation, le rythme, la présence d'une personne entraînée au magnétisme vocal favorise la réceptivité et augmente la puissance du propos.</p>
+      </article>
+
+      <!-- Step 04 -->
+      <article class="step">
+        <span class="ghost-num">04</span>
+        <div class="lbl"><span class="dot"></span><span>Étape 04</span></div>
+        <img class="icon" src="project/assets/wave.png" alt="" />
+        <h3>La composition musicale</h3>
+        <div class="tag">[ L'amplification ]</div>
+        <p>Jordan compose une musique originale pour ton audio. Une composition pensée pour amplifier chaque mot, chaque moment, chaque émotion.</p>
+        <p><strong style="color:var(--silver);font-weight:300">La voix porte. La musique amplifie.</strong> Ensemble, ils créent une expérience immersive que tu ne trouves nulle part ailleurs.</p>
+      </article>
+    </div>
+
+    <div class="process-note reveal">
+      Pour garantir le respect de ta vie privée, le processus est entièrement anonymisé. Nos intervenants ne savent pas pour qui ils sont en train d'œuvrer.
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ EXPERIENCE ════════════════ -->
+<section class="experience alt" id="experience">
+  <div class="wrap" style="text-align:center">
+    <div class="s-head center reveal">
+      <span class="eyebrow">L'expérience</span>
+      <h2 class="h2 title-case">Ce que tu vas vivre.</h2>
+    </div>
+
+    <div class="pendant-stage reveal">
+      <span class="pendant-label">Pendant — l'écoute</span>
+      <div class="waveform" id="wave"></div>
+      <span class="pendant-caption">Immersion · État de conscience · Résonance</span>
+    </div>
+
+    <div class="timeline stagger">
+      <div class="t-block">
+        <div class="t-marker"><span class="pip"></span><span class="when">Immédiatement après</span></div>
+        <h3>Le shift immédiat</h3>
+        <p>Tu gagnes en énergie. Tu es dans les meilleures conditions pour commencer ta journée.</p>
+        <p>Et surtout&nbsp;: tu te recentres. Sur ce que tu veux vraiment. Sur ta vision. Sur qui tu es en train de devenir. Parce qu'on dérive facilement — la routine, le doute, le bruit ambiant.</p>
+        <p class="last">L'audio te ramène à toi. Il rallume la flamme. Il remet le cap là où il doit être.</p>
+      </div>
+      <div class="t-block">
+        <div class="t-marker"><span class="pip"></span><span class="when">À moyen terme</span></div>
+        <h3>L'effet physiologique</h3>
+        <p>Quelque chose se passe dans le corps. À force de répéter l'écoute, ton système nerveux commence à intégrer cette nouvelle identité comme un état familier.</p>
+        <p>Tu commences à dégager une énergie différente — une confiance, une présence, une clarté — qui influence naturellement tes choix, tes décisions, tes actions.</p>
+        <p class="last">Tu n'incarnes plus cette version de toi en te forçant. C'est devenu qui tu es.</p>
+      </div>
+      <div class="t-block">
+        <div class="t-marker"><span class="pip"></span><span class="when">À long terme</span></div>
+        <h3>Les résultats</h3>
+        <p>Ce que tu avais projeté commence à se réaliser. Tes performances augmentent. Les bonnes personnes, les bonnes opportunités — tu vas vers elles avec une autre énergie. Et elles viennent vers toi différemment.</p>
+        <p class="last">Pas par magie. Par alignement total entre qui tu es intérieurement et ce que tu construis extérieurement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ OFFER ════════════════ -->
+<section class="offer" id="offer">
+  <div class="wrap" style="text-align:center">
+    <div class="s-head center reveal">
+      <span class="eyebrow">Ce que tu reçois</span>
+      <h2 class="h2 title-case">Ton outil et sa notice.</h2>
+    </div>
+    <div class="offer-grid stagger">
+      <article class="offer-card primary">
+        <div class="ord">I</div>
+        <span class="kicker">L'audio personnalisé</span>
+        <h3>Ton audio sur mesure, fabriqué à la main.</h3>
+        <p>Créé à partir de tes réponses, de ta vision, de tes victoires. Composé, enregistré, livré.</p>
+        <p>Un outil vivant. Pas un contenu à consommer une fois. Un rituel que tu utilises quand tu en as besoin — pour te recalibrer, rallumer la flamme, repartir dans l'état juste.</p>
+      </article>
+      <article class="offer-card">
+        <div class="ord">II</div>
+        <span class="kicker">Le guide d'utilisation</span>
+        <h3>Une vidéo explicative.</h3>
+        <p>Pour comprendre comment utiliser ton audio au maximum de son potentiel. Quand l'écouter. Comment se préparer. Comment amplifier l'effet.</p>
+        <p>Comme quand tu reçois un meuble&nbsp;: il y a le meuble, et il y a la notice. L'audio est le produit. Le guide est la notice.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ ORIGINS ════════════════ -->
+<section class="origins alt" id="origins">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span class="eyebrow">Qui nous sommes</span>
+      <h2 class="h2 title-case">Jimmy &amp; Jordan.</h2>
+    </div>
+    <div class="story reveal">
+      <aside class="story-aside">
+        <div class="placeholder"></div>
+        <div class="meta">
+          <span>FRÈRES ET CO-FONDATEURS</span>
+        </div>
+      </aside>
+      <div class="story-body body">
+        <p><strong>Mon frère Jordan a créé ce protocole il y a quelques années.</strong> Pas pour le vendre. Pour lui. Pour explorer quelque chose qu'il sentait possible — la capacité à modifier son état intérieur par le son, la voix, la musique.</p>
+        <p>Je l'ai vécu moi-même. Dans mon parcours entrepreneurial, à des moments où je tournais en rond malgré les efforts, où quelque chose résistait que je n'arrivais pas à nommer. Ce protocole a changé quelque chose. Pas de manière spectaculaire du jour au lendemain. <strong>De manière progressive, mais bien réelle.</strong></p>
+        <p>On a décidé ensemble de le perfectionner. De le structurer. De le proposer à une génération d'entrepreneurs qui comprennent que les résultats se jouent aussi à l'intérieur et qui cherchent des outils à la hauteur.</p>
+        <p><strong>Jordan construit. Je transmets.</strong></p>
+        <div class="sig"><span class="d"></span><span>Jimmy &amp; Jordan</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div class="mark">INCARNIUM</div>
+    <div class="tag">INCARNE TA NOUVELLE RÉALITÉ</div>
+    <div class="copy">© 2026 — All rights reserved</div>
+  </div>
+</footer>
+
+<!-- Tweaks panel container -->
+<div id="tweaks-root"></div>
+
+<!-- ── Scripts ── -->
+<script>
+/* Animated waveform */
+(function buildWave() {
+  const wave = document.getElementById('wave');
+  if (!wave) return;
+  const N = 41;
+  const center = Math.floor(N / 2);
+  for (let i = 0; i < N; i++) {
+    const bar = document.createElement('div');
+    bar.className = 'bar' + (i === center ? ' center' : '');
+    const dist = Math.abs(i - center);
+    const peak = 12 + Math.max(0, 110 - dist * 9 + (Math.random() * 30 - 15));
+    bar.style.setProperty('--h', Math.max(14, peak) + 'px');
+    bar.style.animationDelay = (i * 0.05 + Math.random() * 0.2).toFixed(2) + 's';
+    bar.style.animationDuration = (1.4 + Math.random() * 0.8).toFixed(2) + 's';
+    wave.appendChild(bar);
+  }
+})();
+
+/* Nav scroll state */
+(function nav() {
+  const n = document.getElementById('nav');
+  const onScroll = () => n.classList.toggle('scrolled', window.scrollY > 30);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+
+/* Reveal on scroll (IntersectionObserver) */
+(function reveal() {
+  const els = document.querySelectorAll('.reveal, .stagger');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!('IntersectionObserver' in window) || reduce) {
+    els.forEach(el => el.classList.add('in'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
+  els.forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) {
+      requestAnimationFrame(() => el.classList.add('in'));
+    } else {
+      io.observe(el);
+    }
+  });
+  setTimeout(() => {
+    document.querySelectorAll('.reveal:not(.in), .stagger:not(.in)').forEach(el => el.classList.add('in'));
+  }, 2500);
+})();
+</script>
+
+<!-- React + Babel for tweaks panel -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin></script>
+<script type="text/babel">
+// ── Tweaks Panel ──────────────────────────────────────────────────────────────
+const __TWEAKS_STYLE = `
+  .twk-panel{position:fixed;right:16px;bottom:16px;z-index:2147483646;width:280px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:rgba(250,249,247,.78);color:#29261b;-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:.5px solid rgba(255,255,255,.6);border-radius:14px;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 12px 40px rgba(0,0,0,.18);font:11.5px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif;overflow:hidden}
+  .twk-hd{display:flex;align-items:center;justify-content:space-between;padding:10px 8px 10px 14px;cursor:move;user-select:none}
+  .twk-hd b{font-size:12px;font-weight:600;letter-spacing:.01em}
+  .twk-x{appearance:none;border:0;background:transparent;color:rgba(41,38,27,.55);width:22px;height:22px;border-radius:6px;cursor:default;font-size:13px;line-height:1}
+  .twk-x:hover{background:rgba(0,0,0,.06);color:#29261b}
+  .twk-body{padding:2px 14px 14px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.15) transparent}
+  .twk-row{display:flex;flex-direction:column;gap:5px}
+  .twk-row-h{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+  .twk-lbl{display:flex;justify-content:space-between;align-items:baseline;color:rgba(41,38,27,.72)}
+  .twk-lbl>span:first-child{font-weight:500}
+  .twk-val{color:rgba(41,38,27,.5);font-variant-numeric:tabular-nums}
+  .twk-sect{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(41,38,27,.45);padding:10px 0 0}
+  .twk-sect:first-child{padding-top:0}
+  .twk-field{appearance:none;width:100%;height:26px;padding:0 8px;border:.5px solid rgba(0,0,0,.1);border-radius:7px;background:rgba(255,255,255,.6);color:inherit;font:inherit;outline:none}
+  .twk-field:focus{border-color:rgba(0,0,0,.25);background:rgba(255,255,255,.85)}
+  .twk-slider{appearance:none;-webkit-appearance:none;width:100%;height:4px;margin:6px 0;border-radius:999px;background:rgba(0,0,0,.12);outline:none}
+  .twk-slider::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+  .twk-toggle{position:relative;width:32px;height:18px;border:0;border-radius:999px;background:rgba(0,0,0,.15);transition:background .15s;cursor:default;padding:0}
+  .twk-toggle[data-on="1"]{background:#34c759}
+  .twk-toggle i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+  .twk-toggle[data-on="1"] i{transform:translateX(14px)}
+  .twk-swatch{appearance:none;-webkit-appearance:none;width:56px;height:22px;border:.5px solid rgba(0,0,0,.1);border-radius:6px;padding:0;cursor:default;background:transparent;flex-shrink:0}
+  .twk-swatch::-webkit-color-swatch-wrapper{padding:0}
+  .twk-swatch::-webkit-color-swatch{border:0;border-radius:5.5px}
+`;
+
+function useTweaks(defaults) {
+  const [values, setValues] = React.useState(defaults);
+  const setTweak = React.useCallback((keyOrEdits, val) => {
+    const edits = typeof keyOrEdits === 'object' && keyOrEdits !== null
+      ? keyOrEdits : { [keyOrEdits]: val };
+    setValues((prev) => ({ ...prev, ...edits }));
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits }, '*');
+  }, []);
+  return [values, setTweak];
+}
+
+function TweaksPanel({ title = 'Tweaks', children }) {
+  const [open, setOpen] = React.useState(false);
+  const dragRef = React.useRef(null);
+  const offsetRef = React.useRef({ x: 16, y: 16 });
+  const PAD = 16;
+
+  const clampToViewport = React.useCallback(() => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const w = panel.offsetWidth, h = panel.offsetHeight;
+    offsetRef.current = {
+      x: Math.min(Math.max(PAD, window.innerWidth - w - PAD), Math.max(PAD, offsetRef.current.x)),
+      y: Math.min(Math.max(PAD, window.innerHeight - h - PAD), Math.max(PAD, offsetRef.current.y)),
+    };
+    panel.style.right = offsetRef.current.x + 'px';
+    panel.style.bottom = offsetRef.current.y + 'px';
+  }, []);
+
+  React.useEffect(() => {
+    if (!open) return;
+    clampToViewport();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(clampToViewport) : null;
+    if (ro) { ro.observe(document.documentElement); return () => ro.disconnect(); }
+    window.addEventListener('resize', clampToViewport);
+    return () => window.removeEventListener('resize', clampToViewport);
+  }, [open, clampToViewport]);
+
+  React.useEffect(() => {
+    const onMsg = (e) => {
+      const t = e?.data?.type;
+      if (t === '__activate_edit_mode') setOpen(true);
+      else if (t === '__deactivate_edit_mode') setOpen(false);
+    };
+    window.addEventListener('message', onMsg);
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    return () => window.removeEventListener('message', onMsg);
+  }, []);
+
+  const dismiss = () => {
+    setOpen(false);
+    window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*');
+  };
+
+  const onDragStart = (e) => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const r = panel.getBoundingClientRect();
+    const sx = e.clientX, sy = e.clientY;
+    const startRight = window.innerWidth - r.right;
+    const startBottom = window.innerHeight - r.bottom;
+    const move = (ev) => {
+      offsetRef.current = { x: startRight - (ev.clientX - sx), y: startBottom - (ev.clientY - sy) };
+      clampToViewport();
+    };
+    const up = () => { window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); };
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+  };
+
+  if (!open) return null;
+  return (
+    <>
+      <style>{__TWEAKS_STYLE}</style>
+      <div ref={dragRef} className="twk-panel" style={{ right: offsetRef.current.x, bottom: offsetRef.current.y }}>
+        <div className="twk-hd" onMouseDown={onDragStart}>
+          <b>{title}</b>
+          <button className="twk-x" onMouseDown={e => e.stopPropagation()} onClick={dismiss}>✕</button>
+        </div>
+        <div className="twk-body">{children}</div>
+      </div>
+    </>
+  );
+}
+
+function TweakSection({ label }) {
+  return <div className="twk-sect">{label}</div>;
+}
+
+function TweakRow({ label, value, children, inline = false }) {
+  return (
+    <div className={inline ? 'twk-row twk-row-h' : 'twk-row'}>
+      <div className="twk-lbl">
+        <span>{label}</span>
+        {value != null && <span className="twk-val">{value}</span>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function TweakColor({ label, value, onChange }) {
+  return (
+    <div className="twk-row twk-row-h">
+      <div className="twk-lbl"><span>{label}</span></div>
+      <input type="color" className="twk-swatch" value={value} onChange={e => onChange(e.target.value)} />
+    </div>
+  );
+}
+
+function TweakToggle({ label, value, onChange }) {
+  return (
+    <div className="twk-row twk-row-h">
+      <div className="twk-lbl"><span>{label}</span></div>
+      <button type="button" className="twk-toggle" data-on={value ? '1' : '0'}
+              role="switch" aria-checked={!!value} onClick={() => onChange(!value)}><i /></button>
+    </div>
+  );
+}
+
+function TweakText({ label, value, onChange }) {
+  return (
+    <TweakRow label={label}>
+      <input className="twk-field" type="text" value={value} onChange={e => onChange(e.target.value)} />
+    </TweakRow>
+  );
+}
+
+// ── App ───────────────────────────────────────────────────────────────────────
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "accentColor": "#00D4F0",
+  "showGrain": true,
+  "heroHeadline": "Incarne et attire ta",
+  "heroAccent": "nouvelle réalité",
+  "h1Weight": 200
+}/*EDITMODE-END*/;
+
+function App() {
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+  React.useEffect(() => {
+    document.documentElement.style.setProperty('--cyan', t.accentColor);
+    const grain = document.querySelector('.grain');
+    if (grain) grain.style.display = t.showGrain ? '' : 'none';
+    const h1 = document.querySelector('.hero h1');
+    if (h1) {
+      h1.innerHTML = `${t.heroHeadline} <span class="accent">${t.heroAccent}</span>.`;
+      h1.style.fontWeight = t.h1Weight;
+    }
+  }, [t]);
+
+  return (
+    <TweaksPanel title="Incarnium — Tweaks">
+      <TweakSection label="Couleurs" />
+      <TweakColor label="Accent" value={t.accentColor} onChange={v => setTweak('accentColor', v)} />
+      <TweakSection label="Apparence" />
+      <TweakToggle label="Film grain" value={t.showGrain} onChange={v => setTweak('showGrain', v)} />
+      <TweakSection label="Hero" />
+      <TweakText label="Titre" value={t.heroHeadline} onChange={v => setTweak('heroHeadline', v)} />
+      <TweakText label="Accent" value={t.heroAccent} onChange={v => setTweak('heroAccent', v)} />
+    </TweaksPanel>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('tweaks-root')).render(<App />);
+</script>
+
+</body>
+</html>
